@@ -57,4 +57,21 @@ pm.test("Validar mensagem de sucesso", () => {
     pm.expect(jsonData.message).to.eql("Login realizado com sucesso");
 });
 
+
+---
+
+# 🚀 Gerar relatório no GitHub Actions
+
+Você também pode automatizar isso no CI/CD.
+
+Exemplo:
+
+```yaml id="0dgfbd"
+- name: Executar testes
+  run: |
+    newman run Serverest-teste-api.postman_collection.json \
+    -e Severest.postman_environment.json \
+    -r cli,htmlextra \
+    --reporter-htmlextra-export reports/report.html
+
 ✨ Projeto desenvolvido para fins de estudo em QA Automation.
